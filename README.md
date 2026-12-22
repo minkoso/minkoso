@@ -1,33 +1,48 @@
 # Chihiro Hamazaki (Hama) · 濱崎 千尋
 
-I manage IT infrastructure projects and lead [Minkoso](https://www.mk-allright.org/about.html), a nonprofit supporting families in Osaka, Japan. I build tools that help small teams run their services with AI agents.
+I help small teams hand routine work to automation while keeping it clear who decides what.
 
-One question guides my work: **If an automated task stops halfway through, how will we know what actually happened?**
+I manage IT infrastructure projects and lead [Minkoso](https://www.mk-allright.org/about.html), a nonprofit supporting families in Osaka, Japan. My background runs from construction site management to network infrastructure: systems that can't simply stop. I design automation the same way, starting with who decides, where it stops, and how to recover.
 
-## Publishing updates at Minkoso
+## What I can help with
 
-Families use our [website](https://www.mk-allright.org/) to find activities and learn how to join. I led the [site relaunch](https://www.mk-allright.org/news-2026-12-15-website-renewal.html) and built the workflow we use to publish updates.
+- **Planning and delivery.** IT infrastructure proposals, design reviews, and project management.
+- **Deciding what to automate.** What runs on its own, what waits for a person, and when the system must stop.
+- **Building with AI agents.** They write and review code. A person stays accountable for what goes live.
 
-- **Approval.** A person reviews the proposed change and decides whether to publish it.
-- **Delivery.** GitHub Actions deploys approved changes to Azure Static Web Apps.
-- **Verification.** We check the live pages. During the rollout, we caught a case where the interface reported an error after approval had already succeeded. I corrected the status display and added recovery for interrupted publishing jobs.
+## Case: from a calendar entry to a public schedule
+
+Families use our [website](https://www.mk-allright.org/) to find activities and learn how to join. Each update used to need a separate request, and the monthly schedule was made by hand. I built a system that starts from our shared calendar instead.
+
+- **Runs on its own.** Cancellations, and recurring sessions I have cleared in advance, can go to the website without a separate approval.
+- **Waits for a person.** One-off events need approval each time. The monthly schedule needs it once a month.
+- **Stops and tells me.** If sources disagree, a time looks wrong, or a page can't be read, nothing is published.
+- **Reports back.** The result is written into the calendar entry, so whoever added it can see whether it is on the website.
+
+Before it publishes without approval, the system rebuilds the change from the source data and compares every file. Any difference sends the change back to a person. The scheduled flow uses fixed rules and doesn't call an AI model.
+
+**Status, December 2026:** The system is deployed. It has not yet published an event on its own, and the first full monthly cycle is still ahead.
 
 <details>
-<summary>Engineering note · How I check whether an AI agent has finished</summary>
+<summary>Engineering note · When "error" doesn't mean "failed", and "running" doesn't mean "working"</summary>
 
-An agent can still be running after a network interruption leaves it waiting for input. A process check alone misses that failure.
+During our [site relaunch](https://www.mk-allright.org/news-2026-12-15-website-renewal.html), the interface reported an error after approval had already succeeded. I separated approval status from publishing progress and added recovery for interrupted jobs.
 
-In my own automation environment, I built a recovery path that detects interrupted work and resumes the same session. I tested it by simulating a connection failure and checking that the expected result arrived. I also use a separate review step for code changes and keep consequential decisions with a person.
+AI agents have a similar problem. An agent can still be running after a network interruption leaves it waiting for input, and a process check alone misses that. I built a recovery path that detects interrupted work and resumes the same session, then tested it by simulating a connection failure and checking that the expected result arrived.
 
 </details>
 
 ## 日本語
 
-ITインフラの提案・設計レビュー・プロジェクト管理に携わり、大阪・枚方のNPO法人「みんなの子育てAll Right」で代表理事を務めています。
+少人数の現場で、何を自動化に任せ、何を人に残すかを決め、実際に動く形にすることに取り組んでいます。
 
-みんこその公式サイトでは、担当者が内容を承認した後、公開と確認をどこまで自動化できるかに取り組みました。承認済みなのに画面にはエラーが出る事象をきっかけに、承認の成否と公開処理の進み具合を切り分け、途中で止まった処理を復旧できるようにしました。
+ITインフラの提案・設計レビュー・プロジェクト管理に携わり、大阪・枚方のNPO法人「みんなの子育てAll Right」で代表理事を務めています。建設の施工管理からITインフラへ進み、止められないシステムを扱ってきました。自動化でも、誰が決めるか、どこで止めるか、どう戻すかを先に決めます。
 
-個人でも、AIエージェントが作業を終えたかを検証し、通信が途切れたときに同じ作業を再開できる仕組みを開発しています。少人数の現場で、誰が判断し、何を確かめれば安心して次に進めるかを大切にしています。
+みんこそでは、共有カレンダーの予定をもとに、公式サイトの開催案内と月の予定表を更新する仕組みを作りました。自動で進めるのは、中止の案内と、あらかじめ私が認めた定例の活動だけです。単発の催しはそのつど、月の予定表は月に1回、人が承認します。情報が食い違うときは公開せずに止まり、結果は予定を入れた人がカレンダーで確かめられます。
+
+日々の処理は決まったルールで動き、AIを呼びません。AIエージェントはコードの作成とレビューに使い、どこまで承認なしで進めてよいかは私が決めています。
+
+2026年12月に配備したばかりで、承認なしで公開した実績はまだありません。同じ考え方をほかの定例業務にも広げられるか、これから確かめていきます。
 
 ## Contact
 
