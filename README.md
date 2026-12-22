@@ -1,48 +1,47 @@
 # Chihiro Hamazaki (Hama) · 濱崎 千尋
 
-I help small teams hand routine work to automation while keeping it clear who decides what.
+I am an IT infrastructure project manager in Osaka, Japan, working across proposals, design reviews, and project delivery. I also serve as representative director of [Minkoso](https://www.mk-allright.org/about.html), a nonprofit supporting families in Osaka.
 
-I manage IT infrastructure projects and lead [Minkoso](https://www.mk-allright.org/about.html), a nonprofit supporting families in Osaka, Japan. My background runs from construction site management to network infrastructure: systems that can't simply stop. I design automation the same way, starting with who decides, where it stops, and how to recover.
+I changed industries in 2022, moving from construction site management into IT infrastructure. In both fields I have worked on systems that must stay in service. I design automation the same way, settling who decides, when it stops, and how it recovers before I build it, and I help small teams do the same with their routine work.
 
-## What I can help with
+## Case: publishing a website from a shared calendar
 
-- **Planning and delivery.** IT infrastructure proposals, design reviews, and project management.
-- **Deciding what to automate.** What runs on its own, what waits for a person, and when the system must stop.
-- **Building with AI agents.** They write and review code. A person stays accountable for what goes live.
+Families use the [Minkoso website](https://www.mk-allright.org/) to find activities and learn how to join. Each update used to require a separate request, and the monthly schedule was compiled by hand. I built a system to replace that process. It publishes from our shared calendar, with approval rules that depend on the type of change.
 
-## Case: from a calendar entry to a public schedule
+Cancellation notices, and recurring sessions I have cleared in advance, can be published without a separate approval. One-off events require approval every time, and the monthly schedule requires it once a month. If sources conflict, a time looks wrong, or a page cannot be read, the system publishes nothing and notifies me.
 
-Families use our [website](https://www.mk-allright.org/) to find activities and learn how to join. Each update used to need a separate request, and the monthly schedule was made by hand. I built a system that starts from our shared calendar instead.
+Before publishing without approval, the system rebuilds the change from the source data and compares every file. If anything differs, the change goes back to a person. The outcome is written back to the calendar entry, where whoever added the event can confirm whether it is on the website.
 
-- **Runs on its own.** Cancellations, and recurring sessions I have cleared in advance, can go to the website without a separate approval.
-- **Waits for a person.** One-off events need approval each time. The monthly schedule needs it once a month.
-- **Stops and tells me.** If sources disagree, a time looks wrong, or a page can't be read, nothing is published.
-- **Reports back.** The result is written into the calendar entry, so whoever added it can see whether it is on the website.
+The scheduled process runs on fixed rules and does not call an AI model. AI agents write and review the code. I decide how far they may proceed without approval, and a person remains accountable for what goes live.
 
-Before it publishes without approval, the system rebuilds the change from the source data and compares every file. Any difference sends the change back to a person. The scheduled flow uses fixed rules and doesn't call an AI model.
-
-**Status, December 2026:** The system is deployed. It has not yet published an event on its own, and the first full monthly cycle is still ahead.
+The system was deployed in December 2026. It has not yet published an event on its own or completed a full monthly cycle, and whether the approach extends to other routine work remains to be tested.
 
 <details>
-<summary>Engineering note · When "error" doesn't mean "failed", and "running" doesn't mean "working"</summary>
+<summary>Engineering notes: tracking approval separately from publishing, and recovering stalled AI agents</summary>
 
-During our [site relaunch](https://www.mk-allright.org/news-2026-12-15-website-renewal.html), the interface reported an error after approval had already succeeded. I separated approval status from publishing progress and added recovery for interrupted jobs.
+During our [site relaunch](https://www.mk-allright.org/news-2026-12-15-website-renewal.html), the interface reported an error after an approval had already succeeded. I separated approval status from publishing progress and added recovery for interrupted jobs.
 
-AI agents have a similar problem. An agent can still be running after a network interruption leaves it waiting for input, and a process check alone misses that. I built a recovery path that detects interrupted work and resumes the same session, then tested it by simulating a connection failure and checking that the expected result arrived.
+AI agents have a similar failure mode. After a network interruption, an agent can be left waiting for input while its process is still running, and a process check alone does not detect this. I built a recovery path that identifies interrupted work and resumes the same session, then verified it by simulating a connection failure and confirming that the expected result arrived.
 
 </details>
 
 ## 日本語
 
-少人数の現場で、何を自動化に任せ、何を人に残すかを決め、実際に動く形にすることに取り組んでいます。
+大阪でITインフラのプロジェクトマネージャーを務め、提案、設計レビュー、プロジェクト管理を担当しています。建設の施工管理から、2022年に異業界のITインフラ分野へ転職しました。大阪・枚方のNPO法人「みんなの子育てAll Right」（みんこそ）の代表理事も兼ねています。
 
-ITインフラの提案・設計レビュー・プロジェクト管理に携わり、大阪・枚方のNPO法人「みんなの子育てAll Right」で代表理事を務めています。建設の施工管理からITインフラへ進み、止められないシステムを扱ってきました。自動化でも、誰が決めるか、どこで止めるか、どう戻すかを先に決めます。
+施工管理でもITインフラでも、止められないシステムを扱ってきました。自動化の設計も同じで、判断者、停止条件、復旧手順を定めてから実装に入ります。この方針で、少人数の現場の定例業務を自動化することにも取り組んでいます。
 
-みんこそでは、共有カレンダーの予定をもとに、公式サイトの開催案内と月の予定表を更新する仕組みを作りました。自動で進めるのは、中止の案内と、あらかじめ私が認めた定例の活動だけです。単発の催しはそのつど、月の予定表は月に1回、人が承認します。情報が食い違うときは公開せずに止まり、結果は予定を入れた人がカレンダーで確かめられます。
+### 事例：共有カレンダーを起点とした公式サイトの更新
 
-日々の処理は決まったルールで動き、AIを呼びません。AIエージェントはコードの作成とレビューに使い、どこまで承認なしで進めてよいかは私が決めています。
+みんこその[公式サイト](https://www.mk-allright.org/)の更新には、都度個別の依頼が必要で、月間予定表も手作業で作成していました。この運用を改めるため、共有カレンダーの予定をもとに開催案内と月間予定表を更新する仕組みを構築し、2026年12月に配備しました。
 
-2026年12月に配備したばかりで、承認なしで公開した実績はまだありません。同じ考え方をほかの定例業務にも広げられるか、これから確かめていきます。
+承認なしで公開できるのは、中止の案内と、事前に私が認めた定例の活動に限ります。単発のイベントは都度、月間予定表は月に1回、人が承認します。情報源の内容が食い違う、時刻が不自然であるといった異常があれば、公開せずに私へ通知します。
+
+承認を経ない公開では、元データから変更内容を作り直して全ファイルを照合し、差異があれば公開を止めて人の確認に回します。結果はカレンダーの予定に書き戻すので、サイトに反映されたかどうかは、予定の登録者もそこで確認できます。
+
+日々の処理は固定のルールで実行し、AIモデルは呼び出しません。AIエージェントはコードの作成とレビューに使用し、どこまで承認なしで進めさせるかは私が決めています。
+
+現時点で、承認なしで公開した実績はありません。月間予定表の運用もまだ一巡しておらず、ほかの定例業務に適用できるかどうかは今後の検証課題です。
 
 ## Contact
 
