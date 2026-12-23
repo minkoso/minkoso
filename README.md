@@ -28,6 +28,8 @@ I moved into IT in 2022 from construction site management. In both fields I have
 | Monthly schedule | I approve it once a month |
 | Conflicting sources, or a time that looks wrong | Nothing is published, and I am notified |
 
+A general version of these rules is available as a template: [agent-approval-template](https://github.com/minkoso/agent-approval-template).
+
 The first update published without my approval, a change of venue, went live on December 22, 2026. The monthly schedule has not yet been through a full cycle.
 
 ## What I have learned so far
@@ -73,6 +75,8 @@ After a network interruption, an AI agent can be left waiting for input while it
 | 単発のイベント | 1件ずつ私が承認 |
 | 月間予定表 | 月に1回、私が承認 |
 | 情報源の食い違い、不自然な時刻 | 公開せず、私へ通知 |
+
+この承認ルールを汎用化したひな形を、[agent-approval-template](https://github.com/minkoso/agent-approval-template)で公開しています。
 
 個別の承認を経ずに公開した最初の例は、2026年12月22日の会場の変更です。月間予定表の運用は、まだ一巡していません。
 
