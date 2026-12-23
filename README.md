@@ -1,48 +1,88 @@
 # Chihiro Hamazaki (Hama) · 濱崎 千尋
 
-I am an IT infrastructure project manager in Osaka, Japan, working across proposals, design reviews, and project delivery. I also serve as representative director of [Minkoso](https://www.mk-allright.org/about.html), a nonprofit supporting families in Osaka.
+I manage network and IT infrastructure projects in Osaka, Japan, from proposal and design review through delivery. I am also representative director of [Minkoso](https://www.mk-allright.org/about.html), a nonprofit that supports families in Osaka.
 
-I changed industries in 2022, moving from construction site management into IT infrastructure. In both fields I have worked on systems that must stay in service. I design automation the same way, settling who decides, when it stops, and how it recovers before I build it, and I help small teams do the same with their routine work.
+I moved into IT in 2022 from construction site management. In both fields I have worked on systems that must stay in service. Before I automate anything, I decide who approves what, what makes the automation stop, and how to recover from a failure.
 
-## Case: publishing a website from a shared calendar
+[日本語](#日本語)
 
-Families use the [Minkoso website](https://www.mk-allright.org/) to find activities and learn how to join. Each update used to require a separate request, and the monthly schedule was compiled by hand. I built a system to replace that process. It publishes from our shared calendar, with approval rules that depend on the type of change.
+## Current work
 
-Cancellation notices, and recurring sessions I have cleared in advance, can be published without a separate approval. One-off events require approval every time, and the monthly schedule requires it once a month. If sources conflict, a time looks wrong, or a page cannot be read, the system publishes nothing and notifies me.
+- The publishing system behind the [Minkoso website](https://www.mk-allright.org/news.html). Events are entered in a shared calendar, and the site is updated from it under the approval rules below.
+- An AI operations platform that handles routine work for me and the nonprofit, running on Azure since July 2026. Claude Code and Codex write and maintain the code. I set the limits and decide what they may do without asking. It is a personal project, separate from my employer.
 
-Before publishing without approval, the system rebuilds the change from the source data and compares every file. If anything differs, the change goes back to a person. The outcome is written back to the calendar entry, where whoever added the event can confirm whether it is on the website.
+## Rules for the AI agents
 
-The scheduled process runs on fixed rules and does not call an AI model. AI agents write and review the code. I decide how far they may proceed without approval, and a person remains accountable for what goes live.
+- They never receive the passwords or tokens for my mail and calendar. A separate service holds those and accepts only the operations on its list.
+- They can draft an email or an invitation, but it is sent only after I approve that exact version.
+- Code they change unattended is reviewed by a different model before it is merged.
+- If an unattended change touches the review or approval code itself, it is stopped and handed to me.
 
-The system was deployed in December 2026. It has not yet published an event on its own or completed a full monthly cycle, and whether the approach extends to other routine work remains to be tested.
+## Approval rules for the website
+
+| Change in the calendar | What happens |
+| --- | --- |
+| Recurring sessions I have cleared in advance | Published after an automatic check |
+| A session someone has marked as cancelled | Published after an automatic check |
+| One-off events | I approve each one |
+| Monthly schedule | I approve it once a month |
+| Conflicting sources, or a time that looks wrong | Nothing is published, and I am notified |
+
+The first update published without my approval, a change of venue, went live on December 22, 2026. The monthly schedule has not yet been through a full cycle.
+
+## What I have learned so far
+
+- Between mid-November and December 1, I gave nine approvals for software updates. None of them changed the outcome. When an update failed, automated checks caught it and restored the previous version. The two defects I did find were in the approval mechanism itself, and both were fixed the same day. That is where I now concentrate my review.
+- One change the agents proposed cut my alerts about email that needs action from about three a day to one, and no deadline alert has gone out late. Few of their other improvements have measurably reduced my workload so far.
 
 <details>
-<summary>Engineering notes: tracking approval separately from publishing, and recovering stalled AI agents</summary>
+<summary>Engineering notes: checks before publishing, approval status, and stalled agents</summary>
 
-During our [site relaunch](https://www.mk-allright.org/news-2026-12-15-website-renewal.html), the interface reported an error after an approval had already succeeded. I separated approval status from publishing progress and added recovery for interrupted jobs.
+When a website change needs no approval, the system rebuilds it from the source data just before publishing and compares every file with the version about to go out. The result is written back to the calendar entry, where whoever added the event can check it. This process runs on fixed rules and does not call an AI model.
 
-AI agents have a similar failure mode. After a network interruption, an agent can be left waiting for input while its process is still running, and a process check alone does not detect this. I built a recovery path that identifies interrupted work and resumes the same session, then verified it by simulating a connection failure and confirming that the expected result arrived.
+During our [site relaunch](https://www.mk-allright.org/news-2026-12-15-website-renewal.html), the interface reported an error after an approval had already succeeded. Approval status is now tracked separately from publishing progress, and interrupted jobs are recovered.
+
+After a network interruption, an AI agent can be left waiting for input while its process is still running, and a process check alone does not detect this. A recovery path now identifies the interrupted work and resumes the same session. It has passed a simulated connection failure and has not yet been needed in normal operation.
 
 </details>
 
 ## 日本語
 
-大阪でITインフラのプロジェクトマネージャーを務め、提案、設計レビュー、プロジェクト管理を担当しています。建設の施工管理から、2022年に異業界のITインフラ分野へ転職しました。大阪・枚方のNPO法人「みんなの子育てAll Right」（みんこそ）の代表理事も兼ねています。
+大阪で、ネットワークをはじめとするITインフラのプロジェクトマネージャーを務めています。提案や設計レビューも担当します。2022年に、建設の施工管理から異業界のITインフラ分野へ転職しました。大阪・枚方で子育てを支援するNPO法人「[みんなの子育てAll Right](https://www.mk-allright.org/about.html)」（みんこそ）の代表理事も兼ねています。
 
-施工管理でもITインフラでも、止められないシステムを扱ってきました。自動化の設計も同じで、判断者、停止条件、復旧手順を定めてから実装に入ります。この方針で、少人数の現場の定例業務を自動化することにも取り組んでいます。
+施工管理でもITインフラでも、停止が許されないシステムを扱ってきました。自動化に取り組むときも、誰が何を承認するか、自動処理をどの条件で止めるか、失敗からどう復旧するかを決めてから実装に入ります。
 
-### 事例：共有カレンダーを起点とした公式サイトの更新
+### 現在の取り組み
 
-みんこその[公式サイト](https://www.mk-allright.org/)の更新には、都度個別の依頼が必要で、月間予定表も手作業で作成していました。この運用を改めるため、共有カレンダーの予定をもとに開催案内と月間予定表を更新する仕組みを構築し、2026年12月に配備しました。
+- みんこその[公式サイト](https://www.mk-allright.org/news.html)を更新する仕組み。担当者が共有カレンダーに予定を登録すると、下の承認ルールに沿ってサイトに反映されます。
+- 個人の用務とNPOの事務を支えるAI運用基盤。2026年7月からAzure上で運用しています。コードの作成と保守はClaude CodeとCodexが行い、任せる範囲と制限は私が決めています。勤務先の業務とは関係のない、個人の取り組みです。
 
-承認なしで公開できるのは、中止の案内と、事前に私が認めた定例の活動に限ります。単発のイベントは都度、月間予定表は月に1回、人が承認します。情報源の内容が食い違う、時刻が不自然であるといった異常があれば、公開せずに私へ通知します。
+### AIエージェントの運用ルール
 
-承認を経ない公開では、元データから変更内容を作り直して全ファイルを照合し、差異があれば公開を止めて人の確認に回します。結果はカレンダーの予定に書き戻すので、サイトに反映されたかどうかは、予定の登録者もそこで確認できます。
+- メールやカレンダーの認証情報は、AIに渡しません。別のサービスが管理し、許可した操作だけを受け付けます。
+- メールと招待は、AIが下書きまで作成します。送信するのは、私が内容を確認して承認した版だけです。
+- 人が立ち会わずにAIが変更したコードは、別のモデルがレビューしてから統合します。
+- レビューや承認の仕組みそのものに関わる変更は、自動では進めず、私の判断に回します。
 
-日々の処理は固定のルールで実行し、AIモデルは呼び出しません。AIエージェントはコードの作成とレビューに使用し、どこまで承認なしで進めさせるかは私が決めています。
+### 公式サイトの承認ルール
 
-現時点で、承認なしで公開した実績はありません。月間予定表の運用もまだ一巡しておらず、ほかの定例業務に適用できるかどうかは今後の検証課題です。
+| カレンダーの変更 | 扱い |
+| --- | --- |
+| 事前に認めた定例の活動 | 自動で照合して公開 |
+| 登録者が中止と記した活動 | 自動で照合して公開 |
+| 単発のイベント | 1件ずつ私が承認 |
+| 月間予定表 | 月に1回、私が承認 |
+| 情報源の食い違い、不自然な時刻 | 公開せず、私へ通知 |
 
-## Contact
+個別の承認を経ずに公開した最初の例は、2026年12月22日の会場の変更です。月間予定表の運用は、まだ一巡していません。
 
-For inquiries about Minkoso and nonprofit technology collaborations: [support@mk-allright.org](mailto:support@mk-allright.org)
+### 運用して分かったこと
+
+- 11月中旬から12月1日までに、ソフトウェアの更新を9回承認しました。私の承認で結果が変わったことは一度もなく、更新の失敗を見つけて前の版に戻したのは自動の検査でした。私が見つけた欠陥は2件で、どちらも承認の仕組み自体にあり、その日のうちに修正しました。現在は、この仕組みの確認に重点を置いています。
+- AIの提案を採用した結果、対応が必要なメールの通知は1日約3回から約1回に減りました。期限の通知が遅れた例もありません。ほかの改善では、負担の減少を数字で確認できたものはまだ少数です。
+
+## Contact · お問い合わせ
+
+Inquiries about Minkoso and nonprofit technology collaborations are welcome at [support@mk-allright.org](mailto:support@mk-allright.org).
+
+みんこその活動、NPOでのIT活用に関するご連絡は、上記のメールアドレスへお願いします。
